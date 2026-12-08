@@ -35,7 +35,7 @@ Included:
 - Idle-time setting
 - Time-limited run (only the jiggling turns off)
 - Shutdown timer (a separate feature, unrelated to jiggling)
-- Optional see-through ghost in the middle of the screen while jiggling (off by default)
+- Optional see-through ghost in the middle of the screen while jiggling (on by default)
 
 Not included: launch at login, keyboard input, conditional behavior. Do not add these unless asked.
 

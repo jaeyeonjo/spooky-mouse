@@ -17,7 +17,7 @@ It also has a shutdown timer that turns the computer off after a set time, with 
 - **Gets out of your way.** Any mouse movement, click or key press stops it at once.
 - **Idle time from 5 seconds to 1 hour.** Common values are one click away in the menu; a slider window offers the rest.
 - **Time-limited run.** Switch moving off automatically after 30 minutes to 8 hours.
-- **Optional ghost.** Show a see-through ghost in the middle of the screen while the mouse is being moved. Off by default.
+- **Optional ghost.** Show a see-through ghost in the middle of the screen while the mouse is being moved. On by default; turn it off from the menu.
 - **Shutdown timer.** Shut the computer down in 30 minutes to 3 hours. A 60-second countdown window always comes first and can be cancelled.
 - **No keyboard input.** The app never types anything.
 
@@ -85,7 +85,7 @@ Apps with unsaved work can still hold up the shutdown, as they would with a shut
 
 ### The ghost and screen sharing
 
-The ghost is an ordinary window on top of the screen, so it also appears in screen shares and recordings. Leave it off if that matters to you.
+The ghost is an ordinary window on top of the screen, so it also appears in screen shares and recordings. Turn it off from the menu if that matters to you.
 
 ## Building from source
 

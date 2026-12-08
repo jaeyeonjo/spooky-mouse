@@ -28,6 +28,10 @@ jobs:
       - name: Build a universal DMG
         run: npx --yes @tauri-apps/cli@2 build --target universal-apple-darwin --bundles dmg
         working-directory: src-tauri
+        env:
+          # On CI the Tauri CLI skips the Finder step that lays out the DMG
+          # window (background, icon positions) unless this is set.
+          TAURI_BUNDLER_DMG_IGNORE_CI: "true"
 
       - name: Create a draft release
         env:

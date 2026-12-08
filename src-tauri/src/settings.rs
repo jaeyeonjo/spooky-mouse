@@ -25,7 +25,7 @@ pub struct Settings {
     pub enabled: bool,
     pub idle_secs: u64,
     /// Show a see-through ghost in the middle of the screen while the mouse
-    /// is being moved. Off by default: it also shows in screen shares.
+    /// is being moved. On by default; it also shows in screen shares.
     pub show_ghost: bool,
 }
 
@@ -34,7 +34,7 @@ impl Default for Settings {
         Self {
             enabled: true,
             idle_secs: DEFAULT_IDLE_SECS,
-            show_ghost: false,
+            show_ghost: true,
         }
     }
 }
