@@ -25,7 +25,7 @@ It also has a shutdown timer that turns the computer off after a set time, with 
 
 ### macOS
 
-1. Download `Spooky Mouse_<version>_universal.dmg` from the [latest release](https://github.com/jaeyeonjo/spooky-mouse/releases/latest). It runs on Apple Silicon and Intel Macs with macOS 10.15 or later.
+1. **[Download Spooky Mouse for macOS](https://github.com/jaeyeonjo/spooky-mouse/releases/latest/download/Spooky-Mouse-macOS.dmg)** (DMG for Apple Silicon and Intel, macOS 10.15 or later). Release notes and older versions are on the [releases page](https://github.com/jaeyeonjo/spooky-mouse/releases).
 2. Open the DMG and drag **Spooky Mouse** into **Applications**.
 3. Open Spooky Mouse from Applications.
 
