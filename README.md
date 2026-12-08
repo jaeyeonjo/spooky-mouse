@@ -4,9 +4,11 @@
 
 <h1 align="center">Spooky Mouse</h1>
 
-<p align="center">A small tray app for macOS and Windows that moves the mouse after a set period without input.</p>
+<p align="center">A free, open-source mouse jiggler for macOS and Windows: a small tray app that moves the mouse after a set period without input.</p>
 
-When nothing has touched the keyboard or mouse for the time you choose, the cursor makes a quick zigzag and returns to where it was. It repeats while you are away and stops the moment you use the mouse or keyboard again.
+<p align="center"><a href="https://github.com/jaeyeonjo/spooky-mouse/releases/latest/download/Spooky-Mouse-macOS.dmg"><b>Download for macOS</b></a> · Apple Silicon and Intel · MIT license</p>
+
+Spooky Mouse is a mouse jiggler, also called a mouse mover: it gives the cursor a small automatic nudge while you are away from the computer. When nothing has touched the keyboard or mouse for the time you choose, the cursor makes a quick zigzag and returns to where it was. It repeats while you are away and stops the moment you use the mouse or keyboard again.
 
 It also has a shutdown timer that turns the computer off after a set time, with a countdown you can cancel.
 
@@ -86,6 +88,40 @@ Apps with unsaved work can still hold up the shutdown, as they would with a shut
 ### The ghost and screen sharing
 
 The ghost is an ordinary window on top of the screen, so it also appears in screen shares and recordings. Turn it off from the menu if that matters to you.
+
+## FAQ
+
+### What is a mouse jiggler?
+
+A mouse jiggler is a program that moves the mouse pointer by itself, so the computer sees mouse movement while nobody is using it. Spooky Mouse is a software mouse jiggler: no hardware is needed.
+
+### Is Spooky Mouse free?
+
+Yes. It is free and open source under the MIT license, with no ads, accounts or tracking.
+
+### Does it work on Apple Silicon Macs?
+
+Yes. The macOS download is one app for both Apple Silicon (M1 and later) and Intel Macs, on macOS 10.15 or later.
+
+### Does it work on Windows?
+
+The code supports Windows, but Windows downloads are not published yet and the Windows version has not been tested on a Windows machine. You can build it from source.
+
+### Will it get in the way while I am working?
+
+No. It moves the mouse only after the idle time you set has passed with no input, and it stops the moment you move the mouse, click or press a key. Each move is a 40 px zigzag that returns the cursor exactly where it was.
+
+### Does it press keys?
+
+No. Spooky Mouse never sends keyboard input, so it cannot type into whatever window is open.
+
+### Why does macOS say it cannot verify the app?
+
+The app is not signed with an Apple Developer ID or notarized by Apple. See [Install](#macos) for how to open it the first time.
+
+### How is it different from other mouse jigglers such as Jiggler?
+
+It is a different, independently written app. It runs from the menu bar or notification area, is built with Rust and Tauri for both macOS and Windows, and also includes a shutdown timer and an optional ghost overlay while it moves the mouse.
 
 ## Building from source
 
