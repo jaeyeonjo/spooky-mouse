@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Lets the countdown and settings windows call the app.",
+  "windows": ["countdown", "settings"],
+  "permissions": ["core:default"]
+}

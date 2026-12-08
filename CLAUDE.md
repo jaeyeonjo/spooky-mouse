@@ -38,6 +38,18 @@ Included:
 
 Not included: launch at login, keyboard input, conditional behavior. Do not add these unless asked.
 
+## Layout
+
+- `crates/core`: jiggle and shutdown-timer logic plus the OS layer (`platform/`). No UI dependency, so it can be type-checked for Windows from a Mac.
+- `src-tauri`: the tray app (menu, worker thread, settings, countdown window).
+- `ui`: static pages for the shutdown countdown window and the settings window. There is no JS build step.
+- `design`: icon sources. `scripts/render-icons.sh` renders the tray PNGs from them.
+
 ## Commands
 
-There is no project scaffold yet. Once the Tauri project exists, list the run, build, test, and lint commands here.
+- Run: `SPOOKY_MOUSE_DRY_RUN=1 cargo run -p spooky-mouse`. With the variable set, mouse movement and shutdown are logged instead of performed. Leave it out only when real mouse movement is intended.
+- Debug builds never shut the computer down, with or without the variable.
+- Test: `cargo test --workspace`
+- Lint: `cargo clippy --workspace --all-targets` and `cargo fmt --all --check`
+- Windows type-check of the core crate: `cargo check -p spooky-core --target x86_64-pc-windows-msvc`. The app crate cannot be cross-checked from macOS.
+- Bundle: `cargo tauri build` (needs `cargo install tauri-cli --version "^2"`).

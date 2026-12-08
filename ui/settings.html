@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spooky Mouse Settings</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<main>
+  <div class="row">
+    <label for="idle">Move the mouse after no input for</label>
+    <output id="value" for="idle" aria-live="polite"></output>
+  </div>
+  <input id="idle" type="range" min="0" step="1">
+  <div id="ticks" aria-hidden="true"></div>
+  <p class="hint">Pick a time shorter than your screen saver and display sleep delays.</p>
+</main>
+<script src="settings.js"></script>
+</body>
+</html>

@@ -6,3 +6,7 @@ PROJECT_BRIEF.md
 
 # macOS
 .DS_Store
+
+# Build output
+target/
+src-tauri/gen/
