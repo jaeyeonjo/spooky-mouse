@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/core", "src-tauri"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/jaeyeonjo/spooky-mouse"
@@ -12,3 +12,6 @@ repository = "https://github.com/jaeyeonjo/spooky-mouse"
 strip = true
 lto = true
 codegen-units = 1
+# The app mostly sleeps, so trade speed for size. Nothing catches panics.
+opt-level = "z"
+panic = "abort"
