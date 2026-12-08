@@ -35,6 +35,7 @@ Included:
 - Idle-time setting
 - Time-limited run (only the jiggling turns off)
 - Shutdown timer (a separate feature, unrelated to jiggling)
+- Optional see-through ghost in the middle of the screen while jiggling (off by default)
 
 Not included: launch at login, keyboard input, conditional behavior. Do not add these unless asked.
 
@@ -42,7 +43,7 @@ Not included: launch at login, keyboard input, conditional behavior. Do not add 
 
 - `crates/core`: jiggle and shutdown-timer logic plus the OS layer (`platform/`). No UI dependency, so it can be type-checked for Windows from a Mac.
 - `src-tauri`: the tray app (menu, worker thread, settings, countdown window).
-- `ui`: static pages for the shutdown countdown window and the settings window. There is no JS build step.
+- `ui`: static pages for the shutdown countdown window, the settings window, and the ghost overlay. There is no JS build step.
 - `design`: icon sources. `scripts/render-icons.sh` renders the tray PNGs from them.
 
 ## Commands

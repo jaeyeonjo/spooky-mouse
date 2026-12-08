@@ -32,6 +32,9 @@ const SLOW_CHECK_EVERY: u64 = 16;
 
 const COUNTDOWN_WINDOW: &str = "countdown";
 const SETTINGS_WINDOW: &str = "settings";
+const GHOST_WINDOW: &str = "ghost";
+/// Width and height of the ghost overlay, in points.
+const GHOST_SIZE: f64 = 160.0;
 
 struct Shared {
     /// Reading of the platform clock at startup.
@@ -146,6 +149,13 @@ fn on_menu_event(app: &AppHandle, shared: &Shared, event: &MenuEvent) {
         }
     } else if id == tray::ID_SHUTDOWN_CANCEL {
         shared.model().shutdown.cancel();
+    } else if id == tray::ID_SHOW_GHOST {
+        let settings = {
+            let mut model = shared.model();
+            model.toggle_show_ghost();
+            model.settings()
+        };
+        shared.save_settings(settings);
     } else if id == tray::ID_IDLE_CUSTOM {
         show_settings_window(app);
     } else if let Some(secs) = parse(tray::PREFIX_IDLE) {
@@ -227,6 +237,45 @@ fn show_settings_window(app: &AppHandle) {
     }
 }
 
+/// Shows or hides the see-through ghost in the middle of the screen. The
+/// window never takes focus and lets clicks through to whatever is below.
+fn set_ghost_visible(app: &AppHandle, visible: bool) {
+    if let Some(window) = app.get_webview_window(GHOST_WINDOW) {
+        let _ = if visible {
+            window.show()
+        } else {
+            window.hide()
+        };
+        return;
+    }
+    if !visible {
+        return;
+    }
+    let window = WebviewWindowBuilder::new(app, GHOST_WINDOW, WebviewUrl::App("ghost.html".into()))
+        .title("Spooky Mouse")
+        .inner_size(GHOST_SIZE, GHOST_SIZE)
+        .resizable(false)
+        .decorations(false)
+        .transparent(true)
+        .shadow(false)
+        .always_on_top(true)
+        .visible_on_all_workspaces(true)
+        .skip_taskbar(true)
+        .focusable(false)
+        .focused(false)
+        .center()
+        .build();
+    match window {
+        Ok(window) => {
+            if let Err(error) = window.set_ignore_cursor_events(true) {
+                eprintln!("spooky-mouse: the ghost could not let clicks through: {error}");
+                let _ = window.destroy();
+            }
+        }
+        Err(error) => eprintln!("spooky-mouse: could not open the ghost window: {error}"),
+    }
+}
+
 fn close_countdown_window(app: &AppHandle) {
     if let Some(window) = app.get_webview_window(COUNTDOWN_WINDOW) {
         let _ = window.destroy();
@@ -277,6 +326,7 @@ fn jiggle(shared: &Shared, cursor_before: spooky_core::Point) {
 /// tray up to date.
 fn run_worker(app: AppHandle, shared: Arc<Shared>, tray: TrayUi) {
     let mut shown: Option<View> = None;
+    let mut ghost_shown = false;
     let mut tick: u64 = 0;
     loop {
         let now = shared.now();
@@ -333,6 +383,10 @@ fn run_worker(app: AppHandle, shared: Arc<Shared>, tray: TrayUi) {
             }
             model.view(now)
         };
+        if view.ghost_visible != ghost_shown {
+            set_ghost_visible(&app, view.ghost_visible);
+            ghost_shown = view.ghost_visible;
+        }
         if shared.redraw.swap(false, Ordering::Relaxed) {
             shown = None;
         }

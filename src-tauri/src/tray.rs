@@ -17,6 +17,7 @@ const SHUTDOWN_CHOICES: [u64; 4] = [1800, 3600, 7200, 10800];
 pub const ID_TOGGLE: &str = "toggle";
 pub const ID_PERMISSION: &str = "permission";
 pub const ID_IDLE_CUSTOM: &str = "idle-custom";
+pub const ID_SHOW_GHOST: &str = "show-ghost";
 pub const ID_SHUTDOWN_CANCEL: &str = "shutdown-cancel";
 pub const ID_QUIT: &str = "quit";
 pub const PREFIX_IDLE: &str = "idle:";
@@ -101,6 +102,7 @@ pub struct TrayUi {
     /// Opens the settings window; checked when the idle time is not one of
     /// the menu choices.
     idle_custom: CheckMenuItem<Wry>,
+    show_ghost: CheckMenuItem<Wry>,
     auto_off_menu: Submenu<Wry>,
     auto_off_items: Vec<(u64, CheckMenuItem<Wry>)>,
     shutdown_menu: Submenu<Wry>,
@@ -133,6 +135,15 @@ impl TrayUi {
         let idle_custom =
             CheckMenuItem::with_id(app, ID_IDLE_CUSTOM, "Custom…", true, false, no_key)?;
         let idle_menu = idle_menu.separator().item(&idle_custom).build()?;
+
+        let show_ghost = CheckMenuItem::with_id(
+            app,
+            ID_SHOW_GHOST,
+            "Show Ghost While Moving",
+            true,
+            false,
+            no_key,
+        )?;
 
         let mut auto_off_items = Vec::new();
         let mut auto_off_menu = SubmenuBuilder::new(app, "Turn off after");
@@ -175,6 +186,7 @@ impl TrayUi {
             .item(&toggle)
             .item(&idle_menu)
             .item(&auto_off_menu)
+            .item(&show_ghost)
             .separator()
             .item(&shutdown_menu)
             .separator()
@@ -197,6 +209,7 @@ impl TrayUi {
             permission,
             idle_items,
             idle_custom,
+            show_ghost,
             auto_off_menu,
             auto_off_items,
             shutdown_menu,
@@ -248,6 +261,9 @@ impl TrayUi {
             } else {
                 "Custom…".to_string()
             })?;
+        }
+        if changed(|a, b| a.show_ghost != b.show_ghost) {
+            self.show_ghost.set_checked(view.show_ghost)?;
         }
         if changed(|a, b| a.auto_off_choice != b.auto_off_choice) {
             for (secs, item) in &self.auto_off_items {

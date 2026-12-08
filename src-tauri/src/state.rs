@@ -44,6 +44,10 @@ pub struct View {
     pub shutdown_title: String,
     pub shutdown_pending: bool,
     pub needs_permission: bool,
+    /// The "show ghost" menu mark.
+    pub show_ghost: bool,
+    /// Whether the ghost overlay should be on screen right now.
+    pub ghost_visible: bool,
 }
 
 pub struct Model {
@@ -84,6 +88,10 @@ impl Model {
 
     pub fn toggle_enabled(&mut self) {
         self.set_enabled(!self.settings.enabled);
+    }
+
+    pub fn toggle_show_ghost(&mut self) {
+        self.settings.show_ghost = !self.settings.show_ghost;
     }
 
     pub fn set_idle_secs(&mut self, idle_secs: u64) {
@@ -212,6 +220,8 @@ impl Model {
             shutdown_title,
             shutdown_pending: shutdown_state != ShutdownState::Idle,
             needs_permission,
+            show_ghost: self.settings.show_ghost,
+            ghost_visible: self.settings.show_ghost && phase == Phase::Jiggling,
         }
     }
 }
@@ -271,6 +281,7 @@ mod tests {
         let mut model = Model::new(Settings {
             enabled: false,
             idle_secs: 120,
+            show_ghost: false,
         });
         model.set_auto_off(Duration::from_secs(10), 1800);
         assert!(model.settings().enabled, "choosing a limit switches it on");
