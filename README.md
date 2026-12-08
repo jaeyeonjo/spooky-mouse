@@ -1,6 +1,10 @@
-# Spooky Mouse
+<p align="center">
+  <img src="design/app-icon-b.svg" width="128" height="128" alt="Spooky Mouse icon: a ghost-shaped cursor">
+</p>
 
-A small tray app for macOS and Windows that moves the mouse after a set period without input.
+<h1 align="center">Spooky Mouse</h1>
+
+<p align="center">A small tray app for macOS and Windows that moves the mouse after a set period without input.</p>
 
 When nothing has touched the keyboard or mouse for the time you choose, the cursor makes a quick zigzag and returns to where it was. It repeats while you are away and stops the moment you use the mouse or keyboard again.
 
