@@ -28,16 +28,32 @@ pub use windows::*;
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]
 compile_error!("Spooky Mouse supports macOS and Windows only.");
 
-/// Offsets from the starting position, in pixels, visited by one nudge. The
-/// last entry brings the cursor back to where it started.
-const NUDGE_PATH: [(i32, i32); 4] = [(3, 0), (3, 3), (0, 3), (0, 0)];
+/// Offsets from the starting position, in pixels, visited by one nudge: a
+/// zigzag to the right and back along the same path, ending where it started.
+/// It stays right of and below the start, so only the right and bottom screen
+/// edges can get in its way.
+const NUDGE_PATH: [(i32, i32); 8] = [
+    (10, 15),
+    (20, 0),
+    (30, 15),
+    (40, 0),
+    (30, 15),
+    (20, 0),
+    (10, 15),
+    (0, 0),
+];
 
 /// Pause between the steps of a nudge.
-const NUDGE_STEP_DELAY: std::time::Duration = std::time::Duration::from_millis(30);
+const NUDGE_STEP_DELAY: std::time::Duration = std::time::Duration::from_millis(20);
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nudge_path_ends_at_the_start() {
+        assert_eq!(NUDGE_PATH.last(), Some(&(0, 0)));
+    }
 
     /// Reads from the real OS. Nothing is synthesized.
     #[test]
