@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Spooky Mouse">
+  <!-- Tray icon, on: the cursor arrow is the ghost. The arrowhead is its head and the tail is its hem -->
+  <defs>
+    <mask id="eyes">
+      <rect width="64" height="64" fill="#fff"/>
+      <g transform="rotate(-30 32 32) translate(32 32) scale(.82) translate(-32 -33)">
+        <circle cx="26" cy="27" r="3.6" fill="#000"/>
+        <circle cx="38" cy="27" r="3.6" fill="#000"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#eyes)">
+    <g transform="rotate(-30 32 32) translate(32 32) scale(.82) translate(-32 -33)">
+      <path fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round" d="M32 6L54 36H44V53a4 6 0 0 1-8 0a4 6 0 0 1-8 0a4 6 0 0 1-8 0V36H10Z"/>
+    </g>
+  </g>
+</svg>

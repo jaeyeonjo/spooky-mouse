@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Spooky Mouse">
+  <!-- Jiggling animation frame 6/6: the hem ripples -->
+  <defs>
+    <mask id="eyes">
+      <rect width="64" height="64" fill="#fff"/>
+      <g transform="rotate(-30 32 32) translate(32 32) scale(.82) translate(-32 -33)">
+        <circle cx="26" cy="27" r="3.6" fill="#000"/>
+        <circle cx="38" cy="27" r="3.6" fill="#000"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#eyes)">
+    <g transform="rotate(-30 32 32) translate(32 32) scale(.82) translate(-32 -33)">
+      <path fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round" d="M32 6L54 36H44V52L44.0 51.73L43.5 51.41L43.0 51.30L42.5 51.41L42.0 51.73L41.5 52.24L41.0 52.90L40.5 53.67L40.0 54.50L39.5 55.33L39.0 56.10L38.5 56.76L38.0 57.27L37.5 57.59L37.0 57.70L36.5 57.59L36.0 57.27L35.5 56.76L35.0 56.10L34.5 55.33L34.0 54.50L33.5 53.67L33.0 52.90L32.5 52.24L32.0 51.73L31.5 51.41L31.0 51.30L30.5 51.41L30.0 51.73L29.5 52.24L29.0 52.90L28.5 53.67L28.0 54.50L27.5 55.33L27.0 56.10L26.5 56.76L26.0 57.27L25.5 57.59L25.0 57.70L24.5 57.59L24.0 57.27L23.5 56.76L23.0 56.10L22.5 55.33L22.0 54.50L21.5 53.67L21.0 52.90L20.5 52.24L20.0 51.73V36H10Z"/>
+    </g>
+  </g>
+</svg>

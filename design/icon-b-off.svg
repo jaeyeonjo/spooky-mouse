@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Spooky Mouse, off">
+  <!-- Tray icon, off: eyes closed -->
+  <defs>
+    <mask id="eyes">
+      <rect width="64" height="64" fill="#fff"/>
+      <g transform="rotate(-30 32 32) translate(32 32) scale(.82) translate(-32 -33)" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round">
+        <path d="M22.5 26.5q3.5 3.2 7 0"/>
+        <path d="M34.5 26.5q3.5 3.2 7 0"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#eyes)">
+    <g transform="rotate(-30 32 32) translate(32 32) scale(.82) translate(-32 -33)">
+      <path fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round" d="M32 6L54 36H44V53a4 6 0 0 1-8 0a4 6 0 0 1-8 0a4 6 0 0 1-8 0V36H10Z"/>
+    </g>
+  </g>
+</svg>

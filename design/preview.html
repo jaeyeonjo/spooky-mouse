@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spooky Mouse icons</title>
+<style>
+  body { margin: 0; padding: 32px; font: 15px/1.5 -apple-system, sans-serif; background: #f2f2f4; color: #1c1c1e; }
+  h1 { font-size: 20px; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+  .card { background: #fff; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  h2 { font-size: 16px; margin: 0; }
+  p { margin: 0; color: #555; }
+  .big { display: flex; gap: 16px; }
+  .big div { flex: 1; display: flex; justify-content: center; padding: 20px; border-radius: 8px; }
+  .light { background: #f2f2f4; }
+  .dark { background: #1c1c1e; }
+  .dark img.mono { filter: invert(1); }
+  .big img { width: 128px; height: 128px; }
+  .bar { display: flex; align-items: center; gap: 18px; height: 28px; padding: 0 14px; border-radius: 6px; font-size: 12px; }
+  .bar.light { background: #e4e4e8; color: #1c1c1e; }
+  .bar.dark { background: #2a2a2e; color: #fff; }
+  .bar span { margin-left: auto; opacity: .7; }
+</style>
+</head>
+<body>
+<h1>Spooky Mouse icons</h1>
+<div class="grid">
+  <section class="card">
+    <h2>Tray icon: on and off</h2>
+    <p>Eyes open when on, closed when off.</p>
+    <div class="big"><div class="light"><img class="mono" src="icon-b-cursor-ghost.svg" alt="On"></div><div class="light"><img class="mono" src="icon-b-off.svg" alt="Off"></div></div>
+    <div class="bar light"><img class="mono" src="icon-b-cursor-ghost.svg" width="22" height="22" alt=""><img class="mono" src="icon-b-off.svg" width="22" height="22" alt=""><img class="mono" src="icon-b-cursor-ghost.svg" width="16" height="16" alt=""><img class="mono" src="icon-b-off.svg" width="16" height="16" alt=""><span>22 on · 22 off · 16 on · 16 off</span></div>
+    <div class="bar dark"><img class="mono" src="icon-b-cursor-ghost.svg" width="22" height="22" alt=""><img class="mono" src="icon-b-off.svg" width="22" height="22" alt=""><img class="mono" src="icon-b-cursor-ghost.svg" width="16" height="16" alt=""><img class="mono" src="icon-b-off.svg" width="16" height="16" alt=""><span>22 on · 22 off · 16 on · 16 off</span></div>
+  </section>
+  <section class="card">
+    <h2>Tray icon: jiggling animation</h2>
+    <p>Six frames of the rippling hem, played at 8 frames per second.</p>
+    <div class="big"><div class="light"><img class="mono wave" src="frames/icon-b-wave-0.svg" alt="Animation"></div><div class="dark"><img class="mono wave" src="frames/icon-b-wave-0.svg" alt="Animation on dark"></div></div>
+    <div class="bar light"><img class="mono wave" src="frames/icon-b-wave-0.svg" width="32" height="32" alt=""><img class="mono wave" src="frames/icon-b-wave-0.svg" width="22" height="22" alt=""><img class="mono wave" src="frames/icon-b-wave-0.svg" width="16" height="16" alt=""><span>32 · 22 · 16</span></div>
+    <div class="bar dark"><img class="mono wave" src="frames/icon-b-wave-0.svg" width="32" height="32" alt=""><img class="mono wave" src="frames/icon-b-wave-0.svg" width="22" height="22" alt=""><img class="mono wave" src="frames/icon-b-wave-0.svg" width="16" height="16" alt=""><span>32 · 22 · 16</span></div>
+  </section>
+  <section class="card">
+    <h2>App icon</h2>
+    <p>A white ghost on a dark purple background.</p>
+    <div class="big"><div class="light"><img src="app-icon-b.svg" alt="App icon"></div><div class="dark"><img src="app-icon-b.svg" alt="App icon on dark"></div></div>
+    <div class="bar light"><img src="app-icon-b.svg" width="32" height="32" alt=""><img src="app-icon-b.svg" width="16" height="16" alt=""><span>32 · 16</span></div>
+  </section>
+</div>
+<script>
+  const frames = [0,1,2,3,4,5].map(i => "frames/icon-b-wave-" + i + ".svg");
+  frames.forEach(src => { const im = new Image(); im.src = src; });
+  let f = 0;
+  setInterval(() => { f = (f + 1) % frames.length; document.querySelectorAll("img.wave").forEach(im => im.src = frames[f]); }, 125);
+</script>
+</body>
+</html>
